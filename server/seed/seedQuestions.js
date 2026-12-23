@@ -1491,6 +1491,854 @@ PRINT m, c`,
     explanation:
       "A False Dilemma artificially narrows options to two extremes while ignoring middle-ground solutions like soft update prompts or phased rollouts.",
   },
+
+  // =========================================================================
+  // ADDITIONAL QUESTION BANK (6 questions per skill)
+  // =========================================================================
+  {
+    category: "logic",
+    subSkill: "Conditional Reasoning",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "A deployment proceeds whenever both the security review is approved and all tests pass. The tests passed, but the deployment did not proceed. What must be true?",
+    options: [
+      { id: "A", text: "The security review was not approved.", isCorrect: true },
+      { id: "B", text: "The tests failed.", isCorrect: false },
+      { id: "C", text: "The deployment proceeded.", isCorrect: false },
+      { id: "D", text: "The security review was approved.", isCorrect: false },
+    ],
+    explanation:
+      "Both conditions together are sufficient for deployment. Since the tests passed but deployment did not proceed, the security review must not have been approved.",
+  },
+  {
+    category: "logic",
+    subSkill: "Numeric Pattern Logic",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 30,
+    prompt: "What number comes next in the sequence?\n3, 8, 18, 38, 78, ?",
+    options: [
+      { id: "A", text: "148", isCorrect: false },
+      { id: "B", text: "156", isCorrect: false },
+      { id: "C", text: "158", isCorrect: true },
+      { id: "D", text: "160", isCorrect: false },
+    ],
+    explanation:
+      "Each term is doubled and 2 is added: 78 × 2 + 2 = 158.",
+  },
+  {
+    category: "logic",
+    subSkill: "Constraint Ordering",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "Four reports (J, K, L, M) are reviewed one at a time. J is reviewed before L, L is reviewed before M, and K is reviewed after M. Which report is reviewed third?",
+    options: [
+      { id: "A", text: "J", isCorrect: false },
+      { id: "B", text: "K", isCorrect: false },
+      { id: "C", text: "L", isCorrect: false },
+      { id: "D", text: "M", isCorrect: true },
+    ],
+    explanation:
+      "The constraints give the only possible order J, L, M, K. M is third.",
+  },
+  {
+    category: "logic",
+    subSkill: "Set & Quantifier Logic",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "All certified analysts have completed the assessment. Some interns are certified analysts. Which conclusion must follow?",
+    options: [
+      { id: "A", text: "All interns completed the assessment.", isCorrect: false },
+      { id: "B", text: "Some interns completed the assessment.", isCorrect: true },
+      { id: "C", text: "Only interns can be certified analysts.", isCorrect: false },
+      { id: "D", text: "No analysts are interns.", isCorrect: false },
+    ],
+    explanation:
+      "The interns who are certified analysts must have completed the assessment, so at least some interns completed it.",
+  },
+  {
+    category: "logic",
+    subSkill: "Deductive Reasoning",
+    type: "single_select",
+    difficulty: 4,
+    recommendedSeconds: 40,
+    prompt:
+      "A rule says: if a request contains personal data, it must be encrypted. A request was not encrypted. Assuming the rule was followed, what must be true?",
+    options: [
+      { id: "A", text: "The request contained personal data.", isCorrect: false },
+      { id: "B", text: "The request did not contain personal data.", isCorrect: true },
+      { id: "C", text: "The request was encrypted.", isCorrect: false },
+      { id: "D", text: "The request was deleted.", isCorrect: false },
+    ],
+    explanation:
+      "By contraposition, if a request was not encrypted, it did not contain personal data, given that the rule was followed.",
+  },
+  {
+    category: "logic",
+    subSkill: "Relative Ranking",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "Four candidates have distinct scores. N scored higher than P, P scored higher than Q, and R scored lower than Q. Who had the second-highest score?",
+    options: [
+      { id: "A", text: "N", isCorrect: false },
+      { id: "B", text: "P", isCorrect: true },
+      { id: "C", text: "Q", isCorrect: false },
+      { id: "D", text: "R", isCorrect: false },
+    ],
+    explanation:
+      "The ranking from highest to lowest is N, P, Q, R, making P second.",
+  },
+  {
+    category: "quantitative",
+    subSkill: "Percentages",
+    type: "single_select",
+    difficulty: 2,
+    recommendedSeconds: 30,
+    prompt: "A device costs $240 before tax. What is its price after a 15% discount?",
+    options: [
+      { id: "A", text: "$196", isCorrect: false },
+      { id: "B", text: "$200", isCorrect: false },
+      { id: "C", text: "$204", isCorrect: true },
+      { id: "D", text: "$216", isCorrect: false },
+    ],
+    explanation:
+      "A 15% discount is 0.15 × $240 = $36. The discounted price is $240 − $36 = $204.",
+  },
+  {
+    category: "quantitative",
+    subSkill: "Averages",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "The average score of five candidates is 72. Four scores are 60, 75, 80, and 65. What is the fifth score?",
+    options: [
+      { id: "A", text: "75", isCorrect: false },
+      { id: "B", text: "80", isCorrect: true },
+      { id: "C", text: "82", isCorrect: false },
+      { id: "D", text: "85", isCorrect: false },
+    ],
+    explanation:
+      "The total score is 5 × 72 = 360. The four known scores sum to 280, so the fifth is 360 − 280 = 80.",
+  },
+  {
+    category: "quantitative",
+    subSkill: "Ratios",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "A project team has designers and developers in a ratio of 3:5. If there are 40 people in total, how many are developers?",
+    options: [
+      { id: "A", text: "15", isCorrect: false },
+      { id: "B", text: "20", isCorrect: false },
+      { id: "C", text: "25", isCorrect: true },
+      { id: "D", text: "30", isCorrect: false },
+    ],
+    explanation:
+      "There are 3 + 5 = 8 equal parts. Each part is 40 ÷ 8 = 5, so developers number 5 × 5 = 25.",
+  },
+  {
+    category: "quantitative",
+    subSkill: "Work & Rates",
+    type: "single_select",
+    difficulty: 4,
+    recommendedSeconds: 45,
+    prompt:
+      "Machine A completes a job in 12 hours and Machine B completes it in 18 hours. Working together at constant rates, how long will they take?",
+    options: [
+      { id: "A", text: "6 hours", isCorrect: false },
+      { id: "B", text: "7 hours 12 minutes", isCorrect: true },
+      { id: "C", text: "8 hours", isCorrect: false },
+      { id: "D", text: "15 hours", isCorrect: false },
+    ],
+    explanation:
+      "Their combined rate is 1/12 + 1/18 = 5/36 of the job per hour. The time is 36/5 = 7.2 hours, or 7 hours 12 minutes.",
+  },
+  {
+    category: "quantitative",
+    subSkill: "Probability",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "A bag contains 3 blue and 2 red tokens. Two tokens are drawn without replacement. What is the probability both are blue?",
+    options: [
+      { id: "A", text: "1/5", isCorrect: false },
+      { id: "B", text: "3/10", isCorrect: true },
+      { id: "C", text: "2/5", isCorrect: false },
+      { id: "D", text: "1/2", isCorrect: false },
+    ],
+    explanation:
+      "The probability is (3/5) × (2/4) = 6/20 = 3/10.",
+  },
+  {
+    category: "verbal",
+    subSkill: "Reading Comprehension",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 45,
+    prompt:
+      "Passage: 'The city expanded its bus network, but ridership did not rise immediately. A later survey found that many residents had not known the new routes existed.'\nWhich conclusion is best supported?",
+    options: [
+      { id: "A", text: "The new routes were poorly designed.", isCorrect: false },
+      { id: "B", text: "Low awareness may have contributed to the lack of an immediate ridership increase.", isCorrect: true },
+      { id: "C", text: "Residents prefer driving in every circumstance.", isCorrect: false },
+      { id: "D", text: "The city should cancel all bus services.", isCorrect: false },
+    ],
+    explanation:
+      "The survey identifies lack of awareness as a plausible reason for the delayed increase; it does not establish other causes.",
+  },
+  {
+    category: "verbal",
+    subSkill: "Contextual Vocabulary",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 30,
+    prompt:
+      "In the sentence 'The auditor requested a succinct summary rather than the full report,' what does 'succinct' mean?",
+    options: [
+      { id: "A", text: "Brief and clear", isCorrect: true },
+      { id: "B", text: "Highly technical", isCorrect: false },
+      { id: "C", text: "Unusually critical", isCorrect: false },
+      { id: "D", text: "Complete and exhaustive", isCorrect: false },
+    ],
+    explanation:
+      "A succinct summary communicates the key points clearly in few words.",
+  },
+  {
+    category: "verbal",
+    subSkill: "Verbal Analogies",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 30,
+    prompt: "COMPASS is to DIRECTION as THERMOMETER is to:",
+    options: [
+      { id: "A", text: "Weather", isCorrect: false },
+      { id: "B", text: "Temperature", isCorrect: true },
+      { id: "C", text: "Mercury", isCorrect: false },
+      { id: "D", text: "Distance", isCorrect: false },
+    ],
+    explanation:
+      "A compass indicates direction; a thermometer measures temperature.",
+  },
+  {
+    category: "verbal",
+    subSkill: "Logical Connectors",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "Choose the connector that best completes the sentence:\n'The first trial produced promising results; ______, the team repeated it with a larger sample before making a recommendation.'",
+    options: [
+      { id: "A", text: "therefore", isCorrect: false },
+      { id: "B", text: "nevertheless", isCorrect: true },
+      { id: "C", text: "for example", isCorrect: false },
+      { id: "D", text: "similarly", isCorrect: false },
+    ],
+    explanation:
+      "'Nevertheless' signals that despite promising initial results, the team still took the additional step of repeating the trial.",
+  },
+  {
+    category: "verbal",
+    subSkill: "Concise Editing",
+    type: "single_select",
+    difficulty: 2,
+    recommendedSeconds: 30,
+    prompt:
+      "Which sentence is clearest and most concise?",
+    options: [
+      { id: "A", text: "At this point in time, we are currently reviewing the proposal.", isCorrect: false },
+      { id: "B", text: "We are reviewing the proposal.", isCorrect: true },
+      { id: "C", text: "The proposal is being reviewed by us at the present time.", isCorrect: false },
+      { id: "D", text: "We are in the process of doing a review of the proposal.", isCorrect: false },
+    ],
+    explanation:
+      "Option B communicates the same information directly and removes redundant phrases.",
+  },
+  {
+    category: "analytical",
+    subSkill: "Data Table Synthesis",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "Which department had the greatest percentage increase in completed applications from January to February?",
+    dataTable: {
+      headers: ["Department", "January", "February"],
+      rows: [
+        ["A", "100", "120"],
+        ["B", "80", "104"],
+        ["C", "150", "180"],
+        ["D", "50", "60"],
+      ],
+    },
+    options: [
+      { id: "A", text: "Department A", isCorrect: false },
+      { id: "B", text: "Department B", isCorrect: true },
+      { id: "C", text: "Department C", isCorrect: false },
+      { id: "D", text: "Department D", isCorrect: false },
+    ],
+    explanation:
+      "The percentage increases are A: 20%, B: 30%, C: 20%, and D: 20%. Department B had the largest increase.",
+  },
+  {
+    category: "analytical",
+    subSkill: "Weighted Scoring",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "A candidate's final score is 70% exam score and 30% interview score. They scored 80 on the exam and 90 in the interview. What is the final score?",
+    options: [
+      { id: "A", text: "81", isCorrect: false },
+      { id: "B", text: "83", isCorrect: true },
+      { id: "C", text: "85", isCorrect: false },
+      { id: "D", text: "87", isCorrect: false },
+    ],
+    explanation:
+      "The weighted score is 0.70 × 80 + 0.30 × 90 = 56 + 27 = 83.",
+  },
+  {
+    category: "analytical",
+    subSkill: "Rates vs Volume",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "Team A resolves 18 tickets per day for 5 days. Team B resolves 24 tickets per day for 3 days. Which team resolves more tickets, and by how many?",
+    options: [
+      { id: "A", text: "Team A by 18", isCorrect: true },
+      { id: "B", text: "Team B by 18", isCorrect: false },
+      { id: "C", text: "Team A by 6", isCorrect: false },
+      { id: "D", text: "They resolve the same number.", isCorrect: false },
+    ],
+    explanation:
+      "Team A resolves 18 × 5 = 90 tickets; Team B resolves 24 × 3 = 72. Team A resolves 18 more.",
+  },
+  {
+    category: "analytical",
+    subSkill: "Set Overlap",
+    type: "single_select",
+    difficulty: 4,
+    recommendedSeconds: 40,
+    prompt:
+      "In a group of 80 people, 46 use tool A, 38 use tool B, and 12 use neither. How many use both tools?",
+    options: [
+      { id: "A", text: "12", isCorrect: false },
+      { id: "B", text: "16", isCorrect: true },
+      { id: "C", text: "20", isCorrect: false },
+      { id: "D", text: "26", isCorrect: false },
+    ],
+    explanation:
+      "At least one tool is used by 80 − 12 = 68 people. By inclusion-exclusion, both = 46 + 38 − 68 = 16.",
+  },
+  {
+    category: "analytical",
+    subSkill: "Data Interpretation",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "A store recorded 240 orders on Monday and 300 on Tuesday. By what percentage did orders increase from Monday to Tuesday?",
+    options: [
+      { id: "A", text: "20%", isCorrect: false },
+      { id: "B", text: "25%", isCorrect: true },
+      { id: "C", text: "60%", isCorrect: false },
+      { id: "D", text: "80%", isCorrect: false },
+    ],
+    explanation:
+      "The increase was 60 orders. Relative to Monday, 60 ÷ 240 = 0.25, or 25%.",
+  },
+  {
+    category: "problem_solving",
+    subSkill: "Critical Path Dependencies",
+    type: "single_select",
+    difficulty: 4,
+    recommendedSeconds: 45,
+    prompt:
+      "A project has three tasks: A takes 4 days; B takes 6 days and can start immediately; C takes 3 days and can start only after A and B are both finished. What is the earliest completion time?",
+    options: [
+      { id: "A", text: "7 days", isCorrect: false },
+      { id: "B", text: "9 days", isCorrect: true },
+      { id: "C", text: "10 days", isCorrect: false },
+      { id: "D", text: "13 days", isCorrect: false },
+    ],
+    explanation:
+      "A and B run in parallel, so both are finished after 6 days. C then takes 3 days, for a total of 9.",
+  },
+  {
+    category: "problem_solving",
+    subSkill: "Cost Optimization",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "A team must purchase at least 100 storage units. Vendor A sells packs of 20 for $90; Vendor B sells packs of 25 for $105. What is the lowest cost that meets the requirement?",
+    options: [
+      { id: "A", text: "$420", isCorrect: true },
+      { id: "B", text: "$450", isCorrect: false },
+      { id: "C", text: "$525", isCorrect: false },
+      { id: "D", text: "$540", isCorrect: false },
+    ],
+    explanation:
+      "Four packs from Vendor B provide exactly 100 units for $420. Three B packs plus one A pack provide only 95 units for $405; other combinations that reach 100 units cost at least $420.",
+  },
+  {
+    category: "problem_solving",
+    subSkill: "Scheduling",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "A meeting must last 45 minutes and finish by 12:00. The only available start times are 10:45, 11:00, and 11:30. What is the latest valid start time?",
+    options: [
+      { id: "A", text: "10:45", isCorrect: false },
+      { id: "B", text: "11:00", isCorrect: true },
+      { id: "C", text: "11:30", isCorrect: false },
+      { id: "D", text: "None of these", isCorrect: false },
+    ],
+    explanation:
+      "Starting at 11:00 ends at 11:45. Starting at 11:30 ends at 12:15, so 11:00 is the latest valid option.",
+  },
+  {
+    category: "problem_solving",
+    subSkill: "Capacity & Net Rates",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "A queue starts with 720 jobs. A worker processes 35 jobs per minute while 11 new jobs arrive each minute. How many minutes will it take to clear the queue?",
+    options: [
+      { id: "A", text: "24 minutes", isCorrect: false },
+      { id: "B", text: "30 minutes", isCorrect: true },
+      { id: "C", text: "36 minutes", isCorrect: false },
+      { id: "D", text: "60 minutes", isCorrect: false },
+    ],
+    explanation:
+      "The queue shrinks by 35 − 11 = 24 jobs per minute. Clearing 720 jobs takes 720 ÷ 24 = 30 minutes.",
+  },
+  {
+    category: "problem_solving",
+    subSkill: "Resource Allocation",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "A workshop needs 3 facilitators for every 20 participants. What is the minimum number of facilitators needed for 51 participants?",
+    options: [
+      { id: "A", text: "6", isCorrect: false },
+      { id: "B", text: "7", isCorrect: false },
+      { id: "C", text: "8", isCorrect: true },
+      { id: "D", text: "9", isCorrect: false },
+    ],
+    explanation:
+      "The ratio is 3/20 facilitator per participant. For 51 participants, 51 × 3/20 = 7.65, so at least 8 whole facilitators are needed.",
+  },
+  {
+    category: "computational_thinking",
+    subSkill: "Algorithm Tracing",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt: "What value does this algorithm return for n = 4?",
+    codeSnippet: `total = 0
+FOR i FROM 1 TO n:
+    total = total + i * i
+RETURN total`,
+    options: [
+      { id: "A", text: "16", isCorrect: false },
+      { id: "B", text: "20", isCorrect: false },
+      { id: "C", text: "30", isCorrect: true },
+      { id: "D", text: "40", isCorrect: false },
+    ],
+    explanation:
+      "The algorithm adds 1² + 2² + 3² + 4² = 1 + 4 + 9 + 16 = 30.",
+  },
+  {
+    category: "computational_thinking",
+    subSkill: "Boolean Logic",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "A system grants access when a user is an administrator OR (a staff member AND has a valid token). A user is not an administrator, is a staff member, and has no valid token. Is access granted?",
+    options: [
+      { id: "A", text: "Yes, because the user is staff.", isCorrect: false },
+      { id: "B", text: "Yes, because the rule uses OR.", isCorrect: false },
+      { id: "C", text: "No, because neither condition is satisfied.", isCorrect: true },
+      { id: "D", text: "Cannot be determined.", isCorrect: false },
+    ],
+    explanation:
+      "The administrator condition is false, and the second condition is false because the token is invalid. False OR false is false.",
+  },
+  {
+    category: "computational_thinking",
+    subSkill: "Loop Tracing",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt: "What value is printed when this loop finishes?",
+    codeSnippet: `x = 2
+WHILE x < 20:
+    x = x * 2
+PRINT x`,
+    options: [
+      { id: "A", text: "16", isCorrect: false },
+      { id: "B", text: "20", isCorrect: false },
+      { id: "C", text: "32", isCorrect: true },
+      { id: "D", text: "40", isCorrect: false },
+    ],
+    explanation:
+      "The values are 2, 4, 8, 16, then 32. At 32 the condition x < 20 is false, so 32 is printed.",
+  },
+  {
+    category: "computational_thinking",
+    subSkill: "Array Traversal",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "Given A = [3, 6, 2, 8], what value is returned by this algorithm?",
+    codeSnippet: `sum = 0
+FOR each value v in A:
+    IF v > 4:
+        sum = sum + v
+RETURN sum`,
+    options: [
+      { id: "A", text: "8", isCorrect: false },
+      { id: "B", text: "14", isCorrect: true },
+      { id: "C", text: "19", isCorrect: false },
+      { id: "D", text: "20", isCorrect: false },
+    ],
+    explanation:
+      "Only 6 and 8 are greater than 4, so the returned sum is 6 + 8 = 14.",
+  },
+  {
+    category: "computational_thinking",
+    subSkill: "Algorithmic Efficiency",
+    type: "single_select",
+    difficulty: 4,
+    recommendedSeconds: 35,
+    prompt:
+      "An algorithm checks every item in a list exactly once. If the list size doubles, approximately how does the number of checks change?",
+    options: [
+      { id: "A", text: "It stays the same.", isCorrect: false },
+      { id: "B", text: "It doubles.", isCorrect: true },
+      { id: "C", text: "It becomes four times larger.", isCorrect: false },
+      { id: "D", text: "It becomes logarithmic.", isCorrect: false },
+    ],
+    explanation:
+      "One check per item is linear, or O(n). Doubling n therefore doubles the number of checks.",
+  },
+  {
+    category: "communication",
+    subSkill: "Written Action Extraction",
+    type: "multi_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "Your manager writes: 'Please send the revised budget by 3 PM Thursday. If Finance has not confirmed the figures by noon, message me before sending anything. I will book the review meeting.' Which actions are yours? (Select ALL that apply)",
+    options: [
+      { id: "A", text: "Send the revised budget by 3 PM Thursday, if the figures are confirmed.", isCorrect: true },
+      { id: "B", text: "Message your manager before sending if Finance has not confirmed by noon.", isCorrect: true },
+      { id: "C", text: "Book the review meeting.", isCorrect: false },
+      { id: "D", text: "Send the budget at noon even if the figures are unconfirmed.", isCorrect: false },
+    ],
+    explanation:
+      "You must send the budget by the deadline and contact your manager if confirmation is missing at noon. The manager owns booking the meeting.",
+  },
+  {
+    category: "communication",
+    subSkill: "Professional Communication",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "A teammate's review is blocking your task, and the agreed deadline is approaching. What is the best message to send?",
+    options: [
+      { id: "A", text: "Why are you ignoring my work?", isCorrect: false },
+      { id: "B", text: "I need your review of the payment change by 2 PM to meet today's release. Is that timing workable, or should we agree on another reviewer?", isCorrect: true },
+      { id: "C", text: "I will tell the whole team you caused the delay.", isCorrect: false },
+      { id: "D", text: "Never mind; I will merge it without review.", isCorrect: false },
+    ],
+    explanation:
+      "The message is specific about the request and impact, sets a clear time, and offers a constructive way to resolve a conflict.",
+  },
+  {
+    category: "communication",
+    subSkill: "Meeting Communication",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "A meeting is running over, and two agenda items remain. What is the most effective response?",
+    options: [
+      { id: "A", text: "End the call without telling anyone.", isCorrect: false },
+      { id: "B", text: "Summarize the decisions so far, check whether the remaining items need discussion now, and agree on an owner or follow-up if time is short.", isCorrect: true },
+      { id: "C", text: "Continue indefinitely until every topic is covered.", isCorrect: false },
+      { id: "D", text: "Skip the remaining items and assume everyone agrees.", isCorrect: false },
+    ],
+    explanation:
+      "A brief recap and explicit prioritization preserve decisions while respecting participants' time and assigning follow-up clearly.",
+  },
+  {
+    category: "communication",
+    subSkill: "Written Precision",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "A policy says: 'Requests received after 5 PM are processed the next business day. Priority requests require approval from a department lead.' A priority request arrives at 5:20 PM on Friday without approval. What follows?",
+    options: [
+      { id: "A", text: "It must be processed immediately because it is a priority.", isCorrect: false },
+      { id: "B", text: "It is processed the next business day and requires department-lead approval to receive priority handling.", isCorrect: true },
+      { id: "C", text: "It is automatically rejected.", isCorrect: false },
+      { id: "D", text: "It is processed on Saturday without approval.", isCorrect: false },
+    ],
+    explanation:
+      "The after-hours rule moves processing to the next business day, while priority handling separately requires lead approval.",
+  },
+  {
+    category: "communication",
+    subSkill: "Constructive Feedback",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "You notice a colleague's report has several unclear charts. Which feedback is most constructive?",
+    options: [
+      { id: "A", text: "This report is confusing and badly done.", isCorrect: false },
+      { id: "B", text: "The report is useless.", isCorrect: false },
+      { id: "C", text: "Could you label the axes on charts 2 and 3 and add the date range? That would make the trend easier to interpret.", isCorrect: true },
+      { id: "D", text: "You should know how to make charts by now.", isCorrect: false },
+    ],
+    explanation:
+      "Specific, actionable feedback identifies the issue and a practical improvement without attacking the person.",
+  },
+  {
+    category: "critical_thinking",
+    subSkill: "Assumptions & Fallacies",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "A manager says, 'We should adopt Tool X because every leading company uses it.' Which weakness is most apparent?",
+    options: [
+      { id: "A", text: "It assumes popularity proves the tool is suitable for this team's needs.", isCorrect: true },
+      { id: "B", text: "It attacks the people who built other tools.", isCorrect: false },
+      { id: "C", text: "It proves Tool X is too expensive.", isCorrect: false },
+      { id: "D", text: "It relies on a mathematical calculation.", isCorrect: false },
+    ],
+    explanation:
+      "Other companies' adoption does not by itself establish that Tool X fits this team's requirements, constraints, or costs.",
+  },
+  {
+    category: "critical_thinking",
+    subSkill: "Evaluating Evidence",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "A company claims a new onboarding guide reduces setup time. Which evidence would best support the claim?",
+    options: [
+      { id: "A", text: "One employee says the guide looks professional.", isCorrect: false },
+      { id: "B", text: "A controlled comparison shows similar new hires completed setup faster with the guide than without it.", isCorrect: true },
+      { id: "C", text: "The guide is longer than the previous document.", isCorrect: false },
+      { id: "D", text: "The guide's author believes it is helpful.", isCorrect: false },
+    ],
+    explanation:
+      "A controlled comparison of similar users directly measures the claimed outcome and reduces alternative explanations.",
+  },
+  {
+    category: "critical_thinking",
+    subSkill: "Causal Reasoning",
+    type: "single_select",
+    difficulty: 4,
+    recommendedSeconds: 40,
+    prompt:
+      "After a company introduced flexible hours, employee satisfaction rose. Which additional information would be most useful before concluding that flexible hours caused the increase?",
+    options: [
+      { id: "A", text: "Whether satisfaction also rose in a comparable group that did not receive flexible hours.", isCorrect: true },
+      { id: "B", text: "The color used in the company's logo.", isCorrect: false },
+      { id: "C", text: "Whether the policy document used a large font.", isCorrect: false },
+      { id: "D", text: "The number of desks in the office.", isCorrect: false },
+    ],
+    explanation:
+      "A comparable group helps distinguish the policy's effect from broader changes that may have raised satisfaction at the same time.",
+  },
+  {
+    category: "critical_thinking",
+    subSkill: "Making Inferences",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "Passage: 'The library extended its weekday hours. Visits after 6 PM increased during the following month.' Which statement is directly supported?",
+    options: [
+      { id: "A", text: "The extended hours caused all of the increase.", isCorrect: false },
+      { id: "B", text: "More visits occurred after 6 PM during the month after the hours were extended.", isCorrect: true },
+      { id: "C", text: "Weekend visits also increased.", isCorrect: false },
+      { id: "D", text: "Every visitor prefers evening hours.", isCorrect: false },
+    ],
+    explanation:
+      "The passage states that evening visits increased after the change, but it does not establish causation or make claims about weekends or every visitor.",
+  },
+  {
+    category: "critical_thinking",
+    subSkill: "Strengthening Arguments",
+    type: "single_select",
+    difficulty: 4,
+    recommendedSeconds: 40,
+    prompt:
+      "Argument: 'The team should add an automated reminder because missed appointments are costly.' Which evidence would most strengthen this argument?",
+    options: [
+      { id: "A", text: "A pilot found that reminders reduced missed appointments, and the savings exceeded the reminder system's cost.", isCorrect: true },
+      { id: "B", text: "The team's office recently changed its meeting-room layout.", isCorrect: false },
+      { id: "C", text: "Some employees prefer phone calls to email.", isCorrect: false },
+      { id: "D", text: "The reminder system has several customizable colors.", isCorrect: false },
+    ],
+    explanation:
+      "The pilot directly supports both the expected reduction in missed appointments and the claim that the change is worthwhile.",
+  },
+  {
+    category: "quantitative",
+    subSkill: "Algebraic Reasoning",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt:
+      "A team orders 4 identical notebooks and pays a $6 delivery fee. The total is $34. What is the price of one notebook?",
+    options: [
+      { id: "A", text: "$6", isCorrect: false },
+      { id: "B", text: "$7", isCorrect: true },
+      { id: "C", text: "$8", isCorrect: false },
+      { id: "D", text: "$10", isCorrect: false },
+    ],
+    explanation:
+      "The notebooks cost $34 − $6 = $28 in total. Each costs $28 ÷ 4 = $7.",
+  },
+  {
+    category: "verbal",
+    subSkill: "Sentence Structure",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 35,
+    prompt: "Which sentence is grammatically correct?",
+    options: [
+      { id: "A", text: "Each of the applicants have submitted a portfolio.", isCorrect: false },
+      { id: "B", text: "Each of the applicants has submitted a portfolio.", isCorrect: true },
+      { id: "C", text: "Each of the applicants were submitting a portfolio.", isCorrect: false },
+      { id: "D", text: "Each of the applicants are submitted a portfolio.", isCorrect: false },
+    ],
+    explanation:
+      "'Each' is singular, so it takes the singular verb 'has'.",
+  },
+  {
+    category: "analytical",
+    subSkill: "Data Table Synthesis",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "Which branch had the highest revenue per employee in March?",
+    dataTable: {
+      headers: ["Branch", "March Revenue ($)", "Employees"],
+      rows: [
+        ["North", "120,000", "12"],
+        ["South", "150,000", "20"],
+        ["East", "96,000", "8"],
+        ["West", "132,000", "12"],
+      ],
+    },
+    options: [
+      { id: "A", text: "North", isCorrect: false },
+      { id: "B", text: "South", isCorrect: false },
+      { id: "C", text: "East", isCorrect: true },
+      { id: "D", text: "West", isCorrect: false },
+    ],
+    explanation:
+      "Revenue per employee is North $10,000, South $7,500, East $12,000, and West $11,000. East is highest.",
+  },
+  {
+    category: "problem_solving",
+    subSkill: "Priority Matrix Triage",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "Tickets are prioritized by severity first, then by number of affected users. Critical outranks High, which outranks Moderate. Which ticket should be handled first?\n• A: High severity, 900 users\n• B: Critical severity, 40 users\n• C: High severity, 1,200 users\n• D: Moderate severity, 2,000 users",
+    options: [
+      { id: "A", text: "Ticket A", isCorrect: false },
+      { id: "B", text: "Ticket B", isCorrect: true },
+      { id: "C", text: "Ticket C", isCorrect: false },
+      { id: "D", text: "Ticket D", isCorrect: false },
+    ],
+    explanation:
+      "Severity is the primary rule. Ticket B is the only Critical ticket, so it ranks first regardless of its smaller user impact.",
+  },
+  {
+    category: "computational_thinking",
+    subSkill: "Recursion",
+    type: "single_select",
+    difficulty: 4,
+    recommendedSeconds: 40,
+    prompt: "What does countDown(4) return?",
+    codeSnippet: `function countDown(n):
+    if n <= 0:
+        return 0
+    return 1 + countDown(n - 1)`,
+    options: [
+      { id: "A", text: "3", isCorrect: false },
+      { id: "B", text: "4", isCorrect: true },
+      { id: "C", text: "5", isCorrect: false },
+      { id: "D", text: "10", isCorrect: false },
+    ],
+    explanation:
+      "The function adds 1 for n = 4, 3, 2, and 1, then returns 0 at n = 0. The result is 4.",
+  },
+  {
+    category: "communication",
+    subSkill: "Professional Email Etiquette",
+    type: "multi_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "You are sending a client a project delay update. Which practices are appropriate? (Select ALL that apply)",
+    options: [
+      { id: "A", text: "Use a subject line that names the project and the delay.", isCorrect: true },
+      { id: "B", text: "State the impact and the revised delivery date clearly.", isCorrect: true },
+      { id: "C", text: "Copy unrelated recipients to increase pressure on the team.", isCorrect: false },
+      { id: "D", text: "Use blame-focused language before confirming the cause.", isCorrect: false },
+    ],
+    explanation:
+      "A useful client update is specific and transparent about impact and next steps, while avoiding unnecessary recipients and unsupported blame.",
+  },
+  {
+    category: "critical_thinking",
+    subSkill: "Recognizing Assumptions",
+    type: "single_select",
+    difficulty: 3,
+    recommendedSeconds: 40,
+    prompt:
+      "Argument: 'We should move the support team to a new office because the new office has more meeting rooms.' Which assumption is most necessary to this argument?",
+    options: [
+      { id: "A", text: "The team needs additional meeting-room capacity, and that need justifies the move.", isCorrect: true },
+      { id: "B", text: "Every employee prefers working in an office.", isCorrect: false },
+      { id: "C", text: "The current office has no meeting rooms at all.", isCorrect: false },
+      { id: "D", text: "The new office is located in another country.", isCorrect: false },
+    ],
+    explanation:
+      "The stated advantage supports moving only if additional meeting-room capacity is a real need important enough to justify the change.",
+  },
 ];
 
 async function seed() {
